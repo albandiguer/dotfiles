@@ -5,6 +5,16 @@ SUDO := sudo NIX_REMOTE=daemon
 
 DAEMON_PLIST := /Library/LaunchDaemons/org.nixos.nix-daemon.plist
 
+# Anonymous GitHub API requests are capped at 60/h, and nix resolves flake inputs
+# through api.github.com -> `nix flake update` 403s once that is spent. Feed it the
+# gh token (5000/h). Recursive vars so `gh auth token` only runs for targets using them.
+GITHUB_TOKEN = $(shell gh auth token 2>/dev/null)
+NIX_AUTH = $(if $(GITHUB_TOKEN),NIX_CONFIG="access-tokens = github.com=$(GITHUB_TOKEN)")
+# Same for the sudo'd nix-darwin switch: `nix run nix-darwin` resolves the registry
+# entry to github:nix-darwin/nix-darwin/master, an unpinned branch ref -> api.github.com.
+# sudo drops env, so inject it with `env`.
+SUDO_AUTH = $(SUDO) env $(NIX_AUTH)
+
 .PHONY: default apply up upgrade-nix rollback cleanup skills-installs prune-daemons
 
 default: apply
@@ -21,8 +31,8 @@ prune-daemons:
 	done
 
 apply: prune-daemons
-	$(SUDO) nix run nix-darwin -- switch --flake .
-	# $(SUDO) nix run nix-darwin --no-eval-cache -- switch --flake .
+	$(SUDO_AUTH) nix run nix-darwin -- switch --flake .
+	# $(SUDO_AUTH) nix run nix-darwin --no-eval-cache -- switch --flake .
 	brew bundle --file=homebrew/Brewfile
 	@h=$$(scutil --get LocalHostName); if [ -f homebrew/Brewfile.$$h ]; then brew bundle --file=homebrew/Brewfile.$$h; fi
 
@@ -30,7 +40,7 @@ upgrade-nix: prune-daemons
 	$(SUDO) nix upgrade-nix
 
 up:
-	nix flake update
+	$(NIX_AUTH) nix flake update
 	$(MAKE) apply
 	mise up
 	# Check for skill updates
@@ -48,7 +58,7 @@ skills-installs:
 
 # Sometimes updating breaks things
 rollback: prune-daemons
-	$(SUDO) nix run nix-darwin -- rollback --flake .
+	$(SUDO_AUTH) nix run nix-darwin -- rollback --flake .
 
 cleanup: prune-daemons
 	# https://nixos.org/manual/nix/stable/package-management/garbage-collection.html
