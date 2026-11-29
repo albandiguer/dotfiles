@@ -18,5 +18,6 @@ cask "licecap"
 cask "ghostty"
 cask "monitorcontrol"
 cask "obsidian"
+cask "paseo" # agent orchestration desktop app + `paseo` CLI
 cask "raycast"
 cask "slack"
