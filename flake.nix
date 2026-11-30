@@ -55,7 +55,9 @@
 
           # atuin's e2e (pty/capture) tests time out in the Nix build sandbox
           # on aarch64-darwin; the CLI itself is fine.
-          atuin = prev.atuin.overrideAttrs (_: { doCheck = false; });
+          atuin = prev.atuin.overrideAttrs (_: {
+            doCheck = false;
+          });
 
           # nixpkgs' cargo-setup-hook now exports RUSTONIG_SYSTEM_LIBONIG=1
           # (link against system oniguruma), but tuicr's derivation supplies

@@ -15,18 +15,18 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/skills.git",
       "skillPath": "skills/find-skills/SKILL.md",
-      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
+      "skillFolderHash": "58cfe75d8ea41708ad2d4b8e8985e1c6358b3c68",
       "installedAt": "2026-04-13T08:41:35.852Z",
-      "updatedAt": "2026-07-14T22:13:27.211Z"
+      "updatedAt": "2026-12-16T09:19:16.919Z"
     },
     "archon-cli": {
       "source": "coleam00/archon",
       "sourceType": "github",
       "sourceUrl": "https://github.com/coleam00/archon.git",
       "skillPath": ".claude/skills/archon-cli/SKILL.md",
-      "skillFolderHash": "27dc5aeb2b93d24e3c01ee33db3d7118f0eb4d47",
+      "skillFolderHash": "0583af6ac11583bcbda94e49ac374537f714e1eb",
       "installedAt": "2026-08-30T19:27:32.824Z",
-      "updatedAt": "2026-11-09T03:03:45.374Z"
+      "updatedAt": "2026-12-16T09:19:17.187Z"
     },
     "herdr": {
       "source": "herdrdev/herdr",

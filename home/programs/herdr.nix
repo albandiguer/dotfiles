@@ -57,8 +57,15 @@ in
     settings.onboarding = false;
   };
 
+  home.packages = [ pkgs.herdr-core ];
+
   xdg.configFile."herdr/plugins/config/herdr-plugin-workspace-manager/config.yml".source =
     ./herdr/plugins/workspace-manager/config.yml;
+
+  # herdr's remote discovery (`command -v herdr`, then a fixed candidate list) also
+  # probes $HOME/.local/bin/herdr, which is reachable when a non-interactive shell
+  # (ssh `sh -c`) has no nix profile on PATH.
+  home.file.".local/bin/herdr".source = lib.getExe pkgs.herdr;
 
   home.activation.linkHerdrPlugins =
     lib.hm.dag.entryAfter [ "writeBoundary" ] ''

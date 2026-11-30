@@ -11,6 +11,9 @@
         theme = "catppuccin-mocha";
         editor = "nvim";
 
+        # focus mode: one file at a time
+        single_file_view = true;
+
         comment_types = [
           {
             id = "note";

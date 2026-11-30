@@ -1,13 +1,12 @@
 {
-  "lastChangelogVersion": "1.6.0",
+  "lastChangelogVersion": "1.12.0",
   "defaultProvider": "deepseek",
   "defaultModel": "deepseek-flash",
   "defaultThinkingLevel": "medium",
   "theme": "dark",
   "enabledModels": [
     "deepseek/deepseek-flash",
-    "deepseek/deepseek-v4-pro",
-    "opencode/kimi-k2.6"
+    "deepseek/deepseek-v4-pro"
   ],
   "packages": [
     "git:github.com/DietrichGebert/ponytail",
