@@ -101,7 +101,6 @@
     ../../programs/tmux
     ../../programs/home-manager.nix
     ../../programs/mise.nix
-    ../../programs/wezterm
     ../../programs/lazygit.nix
     ../../programs/opencode.nix
     ../../programs/pi.nix
